@@ -18,6 +18,7 @@ public class Server {
 
     private static final Logger LOGGER = LogManager.getLogger(Server.class);
     private static DbManagementService dbManagementService = new DbManagementServiceImpl();
+    static DbManagementService dbService;
 
     public void start(int port) {
         EventLoopGroup bossGroup = new NioEventLoopGroup(1);
@@ -26,6 +27,7 @@ public class Server {
         try {
             ServerBootstrap b = new ServerBootstrap();
             dbManagementService.start();
+            dbService = dbManagementService;
             b.group(bossGroup, workerGroup)
                     .channel(NioServerSocketChannel.class)
                     .childHandler(new ChannelInitializer<SocketChannel>() {

@@ -14,22 +14,27 @@ public class ClientController implements Initializable {
     private Network network;
 
     @FXML
-    TextField msgField; //получение доступа к текстовому полю (по id из файла client-view.fxml)
+    TextField msgField;
 
     @FXML
-    TextArea mainArea; //получение доступа к области текста.(по id из файла client-view.fxml)(TextArea вывод исх. и получ. сообщений)
+    TextArea mainArea;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        network = new Network((args) -> { //в конструкторе в основное поле добавляется текст в котором аргументы (история сообщений)
-            mainArea.appendText((String) args[0]);
-        });
+    }
+
+    public void setNetwork(Network network) {
+        this.network = network;
+    }
+
+    public void appendMessage(String message) {
+        mainArea.appendText(message);
     }
 
     public void sendMsgAct(ActionEvent actionEvent) {
-        network.sendMessage(msgField.getText());//отправили msg
-        msgField.clear();//очистили поле для сообщений
-        msgField.requestFocus();//команда чтоб пользователь снова мог писать в это поле
+        network.sendMessage(msgField.getText());
+        msgField.clear();
+        msgField.requestFocus();
     }
 
     public void exitAction() {
