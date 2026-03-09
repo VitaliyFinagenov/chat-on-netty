@@ -72,6 +72,23 @@ public class DbManagementServiceImpl implements DbManagementService {
         }
     }
 
+    @Override
+    public String authenticate(String login, String password) {
+        try {
+            getUsernameStatement.setString(1, login);
+            getUsernameStatement.setString(2, password);
+
+            try (ResultSet rs = getUsernameStatement.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("username");
+                }
+            }
+        } catch (SQLException e) {
+            LOGGER.error("Ошибка аутентификации: {}", e.getMessage());
+        }
+        return null;
+    }
+
     private PreparedStatement createUpdateUsernameStatement() throws SQLException {
         return connection.prepareStatement("UPDATE users SET username = ? WHERE username = ? ");
     }
